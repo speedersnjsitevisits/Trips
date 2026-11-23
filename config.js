@@ -7,6 +7,9 @@ window.AW_CONFIG = {
   // Leave it empty to run in demo mode with a sample trip.
   API_URL: 'https://script.google.com/macros/s/AKfycbwwmLWQGMtuoJaBF4n4usHufME9wZpooGcXvWS8cN99S7_0as9WExKfoz9PkH9JVn0/exec',
 
+  // Look of every page: 'navy' (Navy & Gold) or 'sage' (Sage & Cream)
+  theme: 'navy',
+
   advisor: {
     name: 'Nicole Henderson',
     title: 'Luxury Travel Advisor',

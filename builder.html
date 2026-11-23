@@ -31,22 +31,22 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
 .script{font-family:Allura,cursive}.serif{font-family:'Cormorant Garamond',Georgia,serif}
-.foil{background:linear-gradient(100deg,#b8934a,var(--gold2) 45%,#c9a456 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.foil{background:linear-gradient(100deg,var(--goldDeep),var(--gold2) 45%,var(--goldMid) 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
 header{background:var(--navy);color:#fff}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{display:flex;align-items:center;gap:10px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
 .top .script{font-size:32px;line-height:1.1;padding-right:6px}
-.top .t{color:#c9c4d9;font-size:14px;flex:1}
+.top .t{color:var(--onDark);font-size:14px;flex:1}
 main.wrap{padding-top:20px;padding-bottom:120px}
 h1{font:600 clamp(30px,6vw,42px)/1.05 'Cormorant Garamond',serif;margin:0}
 h2{font:600 24px/1.15 'Cormorant Garamond',serif;margin:0 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;white-space:nowrap}
-.btn.gold{background:linear-gradient(120deg,#c7a35a,var(--gold2));color:#1e2242;border:0}
+.btn.gold{background:linear-gradient(120deg,var(--goldMid),var(--gold2));color:var(--navy);border:0}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .btn.x{border:0;background:none;color:var(--mute);min-width:40px;padding:0}
-.btn.hd{border-color:rgba(216,185,108,.45);background:none;color:var(--gold2)}
+.btn.hd{border-color:color-mix(in srgb,var(--gold) 45%,transparent);background:none;color:var(--gold2)}
 .mute{color:var(--mute)}.small{font-size:14px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;font-size:16px;width:100%;color:var(--ink)}
@@ -79,6 +79,24 @@ dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:va
 .dlg{padding:18px;display:grid;gap:12px}
 .login{max-width:420px;margin:8vh auto;text-align:center}
 .banner{background:var(--card);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.st-act{background:color-mix(in srgb,var(--gold) 28%,var(--card));color:var(--goldInk);border-color:var(--gold)}.st-ok{background:light-dark(#e8f1e9,#1f3326);color:light-dark(#2d5b35,#a9d3b0);border-color:light-dark(#cfe2d2,#2e4a36)}.st-trav{background:light-dark(#f6ecd4,#3a3016);color:light-dark(#7a5a12,#e8cf8f);border-color:light-dark(#ead9ae,#5a4a22)}.st-home,.st-wait{background:var(--field);color:var(--mute)}
+.etabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 calc(-1 * max(4vw,16px)) 16px;padding:0 max(4vw,16px);position:sticky;top:0;background:var(--bg);z-index:5}
+.etabs::-webkit-scrollbar{display:none}
+.etabs button{flex:none;border:0;background:none;padding:12px 12px 10px;min-height:46px;color:var(--mute);border-bottom:3px solid transparent;font-weight:500;position:relative}
+.etabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.etabs button i{position:absolute;top:9px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.sendc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--card))}.sendc>div{flex:1 1 240px}
+.chose{border-color:var(--gold)}.chose .kick,.qa-sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--goldInk);font-weight:500}
+.chose .nm{font:600 26px/1.15 'Cormorant Garamond',serif;margin-top:2px}
+.qa-sec{margin:18px 0 4px}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.qa>div:first-child{color:var(--mute)}
+@media(max-width:600px){.qa{grid-template-columns:minmax(0,1fr);gap:2px}}
+.pick{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.gl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) 40px;gap:6px;margin-bottom:6px}.gl input:first-child{color:var(--goldInk);font-weight:500}
+@media(max-width:600px){.gl{grid-template-columns:minmax(0,1fr) 40px;gap:4px;margin-bottom:12px}.gl input:first-child{min-height:34px;padding:4px 11px;font-size:14px}.gl input{grid-column:1}.gl .btn{grid-column:2;grid-row:1/3}}
+.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+.libl{display:grid;gap:6px;max-height:55vh;overflow:auto}.libi{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--field)}.libi>div{flex:1}
+dialog label{display:grid;gap:4px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 <script src="config.js"></script>
@@ -91,26 +109,55 @@ dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:va
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <script>
 {
-const {C,uid,esc,num,parseD,fmt,KINDS,TEMPLATES,packingFor,BTYPES,blankTrip,sampleTrip,api,ls}=window.AW;
-const A=C.advisor||{};
+const {C,uid,esc,num,parseD,fmt,KINDS,TEMPLATES,packingFor,BTYPES,blankTrip,sampleTrip,api,ls,STAGES,PLATFORMS,QUESTIONS,money}=window.AW;
+const A=C.advisor||{}, FIRST=(A.name||'').split(' ')[0];
 const DEMO=!C.API_URL;
 const $=s=>document.querySelector(s);
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
-let key=ss.get('aw-key')||ls.get('aw-key')||'', trips=[], draft=null, dirty=false, openBk=new Set(), armed=null, viewMode='list', q='';
+let key=ss.get('aw-key')||ls.get('aw-key')||'', trips=[], draft=null, dirty=false, openBk=new Set(), armed=null, viewMode='list', q='', tab='client', libCache=null, libCb=null;
+const wantTrip=(location.hash.match(/^#trip-([\w-]+)/)||[])[1]||'';
+const GLANCE=['Destination','Travel window','Travel party','Accommodations','Priorities','Investment guide'];
+const STAGE_NAME=Object.fromEntries(STAGES.map(s=>[s.k,s.label]));
 
 /* ---------- store ---------- */
 const demoAll=()=>{let t=ls.get('aw-demo-trips');if(!t){const s=sampleTrip();delete s.sample;s.id='demo';t={demo:s};ls.set('aw-demo-trips',t)}return t};
+const demoHas=id=>{const r=ls.get('aw-resp-'+id)||{};return {q:!!r.q,dest:!!r.dest,option:!!r.option,picks:!!r.picks}};
 const S={
-  async list(){if(DEMO)return Object.values(demoAll()).map(t=>({id:t.id,pin:t.pin,client:t.client,title:t.title,dest:t.dest,start:t.start,days:t.days,status:t.status,stars:(ls.get('aw-review-'+t.id)||{}).stars||0}));return (await api({action:'list',key})).trips},
-  async get(id){if(DEMO){const t=JSON.parse(JSON.stringify(demoAll()[id]));t.ticks=ls.get('aw-ticks-'+(id==='demo'?'demo':id))||{};t.review=ls.get('aw-review-'+id);return t}return (await api({action:'get',key,id})).trip},
-  async save(t){const c=JSON.parse(JSON.stringify(t));delete c.ticks;delete c.review;if(DEMO){const all=demoAll();if(!c.id)c.id=Math.random().toString(36).slice(2,14);if(!c.pin)c.pin=String(1000+Math.floor(Math.random()*9000));all[c.id]=c;ls.set('aw-demo-trips',all);return c}return (await api({action:'save',key,trip:c})).trip},
-  async del(id){if(DEMO){const all=demoAll();delete all[id];ls.set('aw-demo-trips',all);return}await api({action:'delete',key,id})}
+  async list(){if(DEMO)return Object.values(demoAll()).map(t=>({id:t.id,pin:t.pin,client:t.client,title:t.title,dest:t.dest,start:t.start,days:t.days,status:t.status,stage:t.stage||'trip',has:demoHas(t.id),stars:(ls.get('aw-review-'+t.id)||{}).stars||0}));return (await api({action:'list',key})).trips},
+  async get(id){if(DEMO){const t=JSON.parse(JSON.stringify(demoAll()[id]));t.ticks=ls.get('aw-ticks-'+id)||{};t.review=ls.get('aw-review-'+id);t.resp=ls.get('aw-resp-'+id)||{};return t}return (await api({action:'get',key,id})).trip},
+  async save(t){const c=JSON.parse(JSON.stringify(t));delete c.ticks;delete c.review;delete c.resp;if(DEMO){const all=demoAll();if(!c.id)c.id=Math.random().toString(36).slice(2,14);if(!c.pin)c.pin=String(1000+Math.floor(Math.random()*9000));all[c.id]=c;ls.set('aw-demo-trips',all);return c}return (await api({action:'save',key,trip:c})).trip},
+  async del(id){if(DEMO){const all=demoAll();delete all[id];ls.set('aw-demo-trips',all);return}await api({action:'delete',key,id})},
+  async reset(id,field){if(DEMO){const r=ls.get('aw-resp-'+id)||{};delete r[field];delete r[field+'At'];ls.set('aw-resp-'+id,r);if(field==='picks')ls.del('aw-picks-'+id);return r}return (await api({action:'resetresp',key,id,field})).resp},
+  async lib(){if(DEMO)return ls.get('aw-demo-lib')||[];return (await api({action:'lib',key})).items},
+  async libSave(item){if(DEMO){const L=ls.get('aw-demo-lib')||[];item.libId=item.libId||uid();item.updated=new Date().toISOString();const i=L.findIndex(x=>x.libId===item.libId);if(i<0)L.push(item);else L[i]=item;ls.set('aw-demo-lib',L);return item}return (await api({action:'libsave',key,item})).item},
+  async libDel(libId){if(DEMO){ls.set('aw-demo-lib',(ls.get('aw-demo-lib')||[]).filter(x=>x.libId!==libId));return}await api({action:'libdel',key,libId})}
 };
 const linkFor=t=>new URL('index.html?t='+encodeURIComponent(t.id),location.href).href;
-const shareText=t=>`Hi ${t.client||'there'}! Your trip page for ${t.title||'your trip'} is ready:\n${linkFor(t)}\n\nYour family code is ${t.pin}\n\nFlights, hotels, your day-by-day plan, a packing list and the weather are all in one place. Message me anytime!\n${(A.name||'').split(' ')[0]}\n${A.business||''}`;
+const STAGE_MSG={
+  intake:'I’m so excited to start planning with you! Here’s a short questionnaire so I can tailor everything to you. It takes about 5–7 minutes:',
+  destinations:'I pulled together a few destination ideas for you. Take a look and tap the one that feels right:',
+  proposal:'Your travel proposal is ready! Look through the options and tap the one you love:',
+  experiences:'Your trip is booked! Here’s your experience menu. Choose anything that sounds wonderful and I’ll take care of the rest:',
+  trip:'Your trip page is ready:'
+};
+const shareText=t=>{const st=t.stage||'trip';return `Hi ${t.client||'there'}! ${STAGE_MSG[st]}\n${linkFor(t)}\n\nYour family code is ${t.pin}\n\n${st==='trip'?'Flights, hotels, your day-by-day plan, a packing list and the weather are all in one place. ':'Keep this link: every step of your trip will appear right here. '}Message me anytime!\n${FIRST}\n${A.business||''}`};
 
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2600)}
 function busy(on){document.body.style.cursor=on?'progress':''}
+function fresh(o){const c=JSON.parse(JSON.stringify(o));(function w(x){if(Array.isArray(x))x.forEach(w);else if(x&&typeof x==='object'){if('id' in x)x.id=uid();Object.values(x).forEach(w)}})(c);return c}
+const ago=d=>{if(!d)return '';const x=new Date(d);return isNaN(x)?'':fmt(x,{month:'short',day:'numeric'})+' '+x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+
+/* ---------- status ---------- */
+function statusOf(t){
+  const st=t.stage||'trip', h=t.has||{};
+  if(st==='intake')return h.q?['Questionnaire in','act']:['Waiting on questionnaire','wait'];
+  if(st==='destinations')return h.dest?['Destination chosen','act']:['Options sent','wait'];
+  if(st==='proposal')return h.option?['Option chosen','act']:['Proposal sent','wait'];
+  if(st==='experiences')return h.picks?['Picks received','act']:['Menu sent','wait'];
+  const s=parseD(t.start);if(!s)return ['Booked','ok'];
+  const today=new Date();today.setHours(0,0,0,0);const e=new Date(s);e.setDate(e.getDate()+num(t.days,1));
+  return e<=today?['Home','home']:s<=today?['Traveling','trav']:['Booked','ok'];
+}
 
 /* ---------- login ---------- */
 function loginView(msg){
@@ -124,73 +171,221 @@ function loginView(msg){
 }
 
 /* ---------- list ---------- */
+let opened=false;
 async function listView(){
   viewMode='list';$('#save').hidden=true;$('#hdBtn').hidden=DEMO;draft=null;dirty=false;
   $('#main').innerHTML=`<p class="mute">Loading trips…</p>`;
   try{trips=await S.list()}catch(e){if(/password/i.test(e.message)){ls.del('aw-key');ss.del('aw-key');return loginView(e.message)}$('#main').innerHTML=`<div class="card">Couldn’t load trips: ${esc(e.message)} <button class="btn sm" data-a="list">Try again</button></div>`;return}
+  if(wantTrip&&!opened){opened=true;history.replaceState(null,'',location.pathname+location.search);if(trips.some(t=>t.id===wantTrip))return editView(wantTrip,'answers')}
   drawList();
 }
 function drawList(){
   const today=new Date();today.setHours(0,0,0,0);
-  const end=t=>{const s=parseD(t.start);if(!s)return null;const e=new Date(s);e.setDate(e.getDate()+num(t.days,1));return e};
   const f=trips.filter(t=>!q||`${t.client} ${t.title} ${t.dest}`.toLowerCase().includes(q.toLowerCase()));
-  const grp={now:[],up:[],tbd:[],past:[]};
-  f.forEach(t=>{const s=parseD(t.start),e=end(t);if(!s)grp.tbd.push(t);else if(e<=today)grp.past.push(t);else if(s<=today)grp.now.push(t);else grp.up.push(t)});
-  grp.up.sort((a,b)=>a.start.localeCompare(b.start));grp.past.sort((a,b)=>b.start.localeCompare(a.start));
-  const card=t=>{const s=parseD(t.start);const st=t.status||'Planning';
+  const grp={act:[],plan:[],now:[],up:[],past:[]};
+  f.forEach(t=>{const [,c]=statusOf(t);if(c==='act')grp.act.push(t);else if(c==='wait')grp.plan.push(t);else if(c==='trav')grp.now.push(t);else if(c==='home')grp.past.push(t);else grp.up.push(t)});
+  grp.up.sort((a,b)=>(a.start||'9').localeCompare(b.start||'9'));grp.past.sort((a,b)=>b.start.localeCompare(a.start));
+  const card=t=>{const s=parseD(t.start);const [st,c]=statusOf(t);
     const dleft=s?Math.round((s-today)/864e5):null;
-    return `<div class="card tc"><div><div class="nm">${esc(t.client||'Unnamed client')}<span class="st ${esc(st)}">${esc(st)}</span></div>
-    <div>${esc(t.title||'Untitled trip')}${t.dest?' · '+esc(t.dest):''}</div>
-    <div class="small mute">${s?`${fmt(s,{month:'short',day:'numeric',year:'numeric'})} · ${t.days} days${dleft>0?` · in ${dleft} days`:''}`:'Dates not set'}${t.stars?` · <span style="color:#b8934a">${'★'.repeat(t.stars)}</span> review`:''}</div></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn sm" data-a="share" data-id="${esc(t.id)}">Send</button><button class="btn sm gold" data-a="edit" data-id="${esc(t.id)}">Open</button></div></div>`};
+    return `<div class="card tc"><div><div class="nm">${esc(t.client||'Unnamed client')}<span class="st st-${c}">${esc(st)}</span></div>
+    <div>${esc(t.title||'Trip not named yet')}${t.dest?' · '+esc(t.dest):''}</div>
+    <div class="small mute">${s?`${fmt(s,{month:'short',day:'numeric',year:'numeric'})} · ${t.days} days${dleft>0?` · in ${dleft} days`:''}`:'Dates not set'}${t.stars?` · <span style="color:var(--goldDeep)">${'★'.repeat(t.stars)}</span> review`:''}</div></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn sm" data-a="share" data-id="${esc(t.id)}">Send</button><button class="btn sm gold" data-a="edit" data-id="${esc(t.id)}" data-t="${c==='act'?'answers':''}">Open</button></div></div>`};
   const sec=(n,arr)=>arr.length?`<div class="sec">${n}</div>${arr.map(card).join('')}`:'';
   $('#main').innerHTML=`${DEMO?`<div class="banner">Preview mode: trips save on this device only. Connect Google in config.js to go live.</div>`:''}
-  <div class="row" style="margin-bottom:6px"><h1 class="sp">Your clients</h1><button class="btn gold" data-a="new">+ New trip</button></div>
+  <div class="row" style="margin-bottom:6px"><h1 class="sp">Your clients</h1><button class="btn" data-a="libview">Library</button><button class="btn gold" data-a="new">+ New client</button></div>
   <input id="q" placeholder="Search clients or destinations" value="${esc(q)}" aria-label="Search">
-  ${sec('Traveling now',grp.now)}${sec('Upcoming',grp.up)}${sec('No dates yet',grp.tbd)}${sec('Past trips',grp.past)}
-  ${!trips.length?`<div class="card" style="text-align:center;margin-top:14px"><h2>No trips yet</h2><p class="mute">Create your first client trip. You’ll get a private link and family code to send them.</p><button class="btn gold" data-a="new">+ New trip</button></div>`:''}
+  ${sec('Needs you',grp.act)}${sec('Planning',grp.plan)}${sec('Traveling now',grp.now)}${sec('Booked',grp.up)}${sec('Home',grp.past)}
+  ${!trips.length?`<div class="card" style="text-align:center;margin-top:14px"><h2>No clients yet</h2><p class="mute">Add a client and send their questionnaire. Every step of their trip lives on one private link.</p><button class="btn gold" data-a="new">+ New client</button></div>`:''}
   ${trips.length&&!f.length?'<p class="mute">No matches.</p>':''}`;
 }
 
 /* ---------- editor ---------- */
-async function editView(id){
-  if(id){busy(1);try{draft=await S.get(id)}catch(e){busy(0);toast(e.message);return}busy(0)}
-  else draft=blankTrip('park');
-  dirty=!id;openBk=new Set();viewMode='edit';drawEdit();scrollTo(0,0);
+function norm(t){
+  const B=blankTrip(t.kind||'park');
+  ['travelers','bookings','packing'].forEach(k=>{if(!Array.isArray(t[k]))t[k]=[]});
+  t.plan=t.plan||{};t.resp=t.resp||{};t.stage=t.stage||'trip';
+  t.destinations=Object.assign({intro:'',items:[]},t.destinations);
+  t.proposal=Object.assign({},B.proposal,t.proposal);
+  if(!(t.proposal.glance||[]).length)t.proposal.glance=GLANCE.map(l=>[l,'']);
+  if(!Array.isArray(t.proposal.options))t.proposal.options=[];
+  t.experiences=Object.assign({},B.experiences,t.experiences);
+  if(!Array.isArray(t.experiences.sections))t.experiences.sections=[];
+  return t;
 }
+async function editView(id,startTab){
+  if(id){busy(1);try{draft=norm(await S.get(id))}catch(e){busy(0);toast(e.message);return}busy(0)}
+  else draft=norm(blankTrip('park'));
+  dirty=!id;openBk=new Set();viewMode='edit';
+  tab=startTab||(id?defaultTab(draft):'client');
+  drawEdit();scrollTo(0,0);
+}
+function defaultTab(t){const r=t.resp||{};return {intake:r.q?'answers':'client',destinations:r.dest?'answers':'destinations',proposal:r.option?'answers':'proposal',experiences:r.picks?'answers':'experiences',trip:'trip'}[t.stage]||'client'}
 const dayOpts=(v,extra)=>`<option value="">—</option>`+Array.from({length:num(draft.days,1)+(extra?1:0)},(_,i)=>i+1).map(d=>{const dt=window.AW.dayDate(draft,d);return `<option value="${d}"${num(v,0)===d?' selected':''}>Day ${d}${dt?' · '+fmt(dt,{month:'short',day:'numeric'}):''}</option>`}).join('');
+const TABS=[['client','Client'],['answers','Answers'],['destinations','Destinations'],['proposal','Proposal'],['experiences','Experiences'],['trip','Trip details']];
+const inp=(label,path,v,extra='',cls='')=>`<label class="${cls}">${label}<input data-b="${path}" value="${esc(v??'')}" ${extra}></label>`;
+const area=(label,path,v,ph='',cls='full',rows=3)=>`<label class="${cls}">${label}<textarea data-b="${path}" rows="${rows}" placeholder="${esc(ph)}">${esc(v??'')}</textarea></label>`;
+const photoIn=(path,v)=>`<label class="full">Photo link (paste an image address)<div class="row" style="flex-wrap:nowrap"><input type="url" data-b="${path}" data-r value="${esc(v||'')}" placeholder="https://…">${v&&/^https?:/.test(v)?`<img class="thumb" src="${esc(v)}" alt="" onerror="this.remove()">`:''}</div></label>`;
+const rmBtn=(p,label='Remove')=>`<button class="btn sm" data-a="del" data-p="${p}">${armed===p?'Tap again to remove':label}</button>`;
+
 function drawEdit(){
-  const t=draft, N=num(t.days,1);
+  const t=draft, r=t.resp||{};
   $('#save').hidden=false;$('#hdBtn').hidden=DEMO;setSaveMsg();
-  const tk=t.ticks||{}, packed=(t.packing||[]).filter(i=>tk[i.id]).length;
-  const lists=[...new Set((t.packing||[]).map(i=>i.list))];
-  let h=`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-a="back">← All clients</button><span class="sp"></span>${t.id?`<button class="btn sm" data-a="share" data-id="${esc(t.id)}">Send to client</button>`:''}</div>
-  <h1 style="margin-bottom:14px">${esc(t.client||'New trip')}</h1>
-  ${t.review?`<div class="card" style="border-color:var(--gold)"><div class="row"><h2 class="sp" style="margin:0">Their review</h2><span style="color:#b8934a;font-size:22px">${'★'.repeat(t.review.stars)}<span style="opacity:.3">${'★'.repeat(5-t.review.stars)}</span></span></div>
+  const [st,c]=statusOf(Object.assign({},t,{has:{q:!!r.q,dest:!!r.dest,option:!!r.option,picks:!!r.picks}}));
+  const dot={answers:r.q||r.dest||r.option||r.picks};
+  let h=`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-a="back">← All clients</button><span class="sp"></span>${t.id?`<a class="btn sm" href="${esc(linkFor(t))}" target="_blank" rel="noopener">Open their page</a>`:''}</div>
+  <h1>${esc(t.client||'New client')}</h1>
+  <div class="small mute" style="margin:4px 0 12px">Their link is showing: <b style="color:var(--ink)">${esc(STAGE_NAME[t.stage]||'Trip')}</b> <span class="st st-${c}">${esc(st)}</span></div>
+  <nav class="etabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-a="tab" data-t="${k}">${n}${dot[k]?'<i></i>':''}</button>`).join('')}</nav>`;
+  h+=({client:tabClient,answers:tabAnswers,destinations:tabDest,proposal:tabProposal,experiences:tabExp,trip:tabTrip}[tab]||tabClient)(t);
+  $('#main').innerHTML=h;
+}
+function sendCard(stage,what,ready,hint){
+  const cur=draft.stage===stage;
+  return `<div class="card sendc"><div><b>${cur?'This step is live on their page':'Ready to send '+what+'?'}</b><div class="small mute">${cur?'Resend the link anytime. It’s the same link for every step.':hint||'Saves, switches their page to this step and gives you a message to send.'}</div></div>
+  <button class="btn gold" data-a="send" data-s="${stage}"${ready?'':' disabled'}>${cur?'Resend link':'Send '+what}</button></div>`;
+}
+
+/* ----- client tab ----- */
+function tabClient(t){
+  return `${t.review?`<div class="card" style="border-color:var(--gold)"><div class="row"><h2 class="sp" style="margin:0">Their review</h2><span style="color:var(--goldDeep);font-size:22px">${'★'.repeat(t.review.stars)}<span style="opacity:.3">${'★'.repeat(5-t.review.stars)}</span></span></div>
     ${t.review.text?`<p class="serif" style="font-size:20px;margin:10px 0 4px;white-space:pre-wrap">“${esc(t.review.text)}”</p>`:''}<div class="small mute">${esc(t.review.name||'')}${t.review.date?' · '+fmt(new Date(t.review.date),{month:'short',day:'numeric',year:'numeric'}):''}</div>
     ${t.review.text?`<div class="row" style="margin-top:10px"><button class="btn sm" data-a="copyrev">Copy as testimonial</button></div>`:''}</div>`:''}
-
-  <div class="card"><h2>The basics</h2><div class="g g2">
-    <label>Client name, as they’ll be greeted<input data-b="client" value="${esc(t.client)}" placeholder="The Smith Family"></label>
-    <label>Trip title<input data-b="title" value="${esc(t.title)}" placeholder="Walt Disney World"></label>
-    <label>Destination (used for weather)<input data-b="dest" value="${esc(t.dest)}" placeholder="Orlando, Florida"></label>
+  <div class="card"><h2>Client</h2><div class="g g2">
+    ${inp('Name, as they’ll be greeted','client',t.client,'placeholder="The Smith Family"')}
+    ${inp('Email (they get a copy of their chosen proposal)','email',t.email,'type="email" placeholder="name@email.com"')}
+    ${inp('Phone','phone',t.phone,'type="tel"')}
+    <label>Best way to reach them<select data-b="contact">${['Text','Phone call','Email','WhatsApp'].map(o=>`<option${o===(t.contact||'Text')?' selected':''}>${o}</option>`).join('')}</select></label>
+    <label>Family code (they enter this)<div class="row" style="flex-wrap:nowrap"><input data-b="pin" inputmode="numeric" value="${esc(t.pin||'')}" placeholder="Made on save"><button type="button" class="btn sm" data-a="newpin">New</button></div></label>
+    <label>Their page is showing<select data-b="stage" data-r>${STAGES.map(s=>`<option value="${s.k}"${s.k===t.stage?' selected':''}>${s.label}</option>`).join('')}</select></label>
+    ${area('Private notes (only you see these)','privateNotes',t.privateNotes,'Deposits, preferences, commission…')}
+  </div></div>
+  <div class="card"><h2>The trip</h2><p class="small mute" style="margin-top:-6px">Fill in what you know. You can come back once they choose.</p><div class="g g2">
+    ${inp('Trip title','title',t.title,'placeholder="Walt Disney World"')}
+    ${inp('Destination (used for weather)','dest',t.dest,'placeholder="Orlando, Florida"')}
     <label>Kind of trip<select data-b="kind" data-r>${Object.entries(KINDS).map(([k,n])=>`<option value="${k}"${k===t.kind?' selected':''}>${n}</option>`).join('')}</select></label>
     <label>First day<input type="date" data-b="start" data-r value="${esc(t.start)}"></label>
-    <label>Number of days<input type="number" min="1" max="60" data-b="days" data-r data-n value="${N}"></label>
-    <label>Status<select data-b="status">${['Planning','Booked','Traveling','Complete'].map(s=>`<option${s===(t.status||'Planning')?' selected':''}>${s}</option>`).join('')}</select></label>
-    <label>Family code (clients enter this)<div class="row" style="flex-wrap:nowrap"><input data-b="pin" inputmode="numeric" value="${esc(t.pin||'')}" placeholder="Made on save"><button type="button" class="btn sm" data-a="newpin">New</button></div></label>
-    <label class="full">Your note before the trip<textarea data-b="message" placeholder="I’m so excited for you…">${esc(t.message)}</textarea></label>
-    <label class="full">Note while they’re traveling (leave blank for the default)<textarea data-b="messageDuring" placeholder="Have the best time today! If anything comes up, big or small, I’m just a message away.">${esc(t.messageDuring)}</textarea></label>
-    <label class="full">Welcome-home note (leave blank for the default)<textarea data-b="messageAfter" placeholder="Welcome home! Thank you for trusting me with this trip. I’d love to hear all about it, and I’m here whenever you’re ready for the next adventure.">${esc(t.messageAfter)}</textarea></label>
-    <label class="full">Private notes (only you see these)<textarea data-b="privateNotes" placeholder="Deposits, preferences, commission…">${esc(t.privateNotes)}</textarea></label>
+    <label>Number of days<input type="number" min="1" max="60" data-b="days" data-r data-n value="${num(t.days,1)}"></label>
   </div></div>
+  ${sendCard('intake','the questionnaire',true,'Step 1. Saves and gives you a message with their link and family code.')}
+  ${t.id?`<div class="card"><h2>Delete client</h2><p class="small mute" style="margin-top:-6px">Removes the trip, their answers and their page for good.</p><button class="btn" data-a="deltrip">${armed==='deltrip'?'Tap again to delete forever':'Delete this client'}</button></div>`:''}`;
+}
 
+/* ----- answers tab ----- */
+const fmtA=v=>Array.isArray(v)?v.join(', '):String(v??'');
+function answersText(t){const a=(t.resp||{}).q||{};return `${t.client} · travel questionnaire\n\n`+QUESTIONS.map(s=>`${s.title}\n`+s.q.filter(x=>fmtA(a[x.id]).trim()).map(x=>`${x.label}: ${fmtA(a[x.id])}`).join('\n')).join('\n\n')}
+function picksBlock(t){
+  const P=((t.resp||{}).picks||{}).items||{};const ids=Object.keys(P);if(!ids.length)return '';
+  const added=new Set((t.bookings||[]).map(b=>b.fromPick).filter(Boolean));
+  return `<div class="card"><div class="row"><h2 class="sp" style="margin:0">Experience picks</h2><span class="small mute">${ago(t.resp.picksAt)}</span></div>
+  <p class="small mute">${ids.length} picked${t.resp.picks.total?' · about '+esc(t.resp.picks.total)+' before taxes and service':''}. Book them on your platforms, then add each to their trip.</p>
+  ${ids.map(k=>{const p=P[k];return `<div class="pick"><div><b>${esc(p.name)}</b><div class="small mute">${[p.variant,p.location,p.guests?p.guests+' guests':'',p.day,p.est].filter(Boolean).map(esc).join(' · ')}</div>${p.note?`<div class="small">“${esc(p.note)}”</div>`:''}</div>${added.has(k)?'<span class="small" style="color:var(--goldInk)">Added ✓</span>':`<button class="btn sm" data-a="pick2bk" data-k="${esc(k)}">Add to trip</button>`}</div>`}).join('')}
+  <div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn sm" data-a="reset" data-f="picks">${armed==='reset:picks'?'Tap again to clear':'Clear their picks'}</button>${ids.some(k=>!added.has(k))?`<button class="btn sm gold" data-a="allpicks">Add all to trip</button>`:''}</div></div>`;
+}
+function tabAnswers(t){
+  const r=t.resp||{}, a=r.q;
+  let h='';
+  const d=r.dest&&(t.destinations.items||[]).find(x=>x.id===r.dest.id), o=r.option&&(t.proposal.options||[]).find(x=>x.id===r.option.id);
+  if(r.dest)h+=`<div class="card chose"><div class="kick">Destination chosen · ${ago(r.destAt)}</div><div class="nm">${esc(d?d.name:'An option that was since removed')}</div><div class="row" style="margin-top:8px"><button class="btn sm gold" data-a="tab" data-t="proposal">Build the proposal</button><span class="sp"></span><button class="btn sm" data-a="reset" data-f="dest">${armed==='reset:dest'?'Tap again to clear':'Clear choice'}</button></div></div>`;
+  if(r.option)h+=`<div class="card chose"><div class="kick">Stay chosen · ${ago(r.optionAt)}</div><div class="nm">${esc(o?o.name:'An option that was since removed')}</div>${o&&o.total?`<div>${esc(o.total)}</div>`:''}<p class="small mute" style="margin:6px 0 0">${t.email?'They were emailed a copy. ':''}Book it on your ${esc((PLATFORMS[t.proposal.platform]||PLATFORMS.other).name)} platform, then send the experience menu.</p><div class="row" style="margin-top:8px"><button class="btn sm gold" data-a="usestay">Add stay to trip details</button><span class="sp"></span><button class="btn sm" data-a="reset" data-f="option">${armed==='reset:option'?'Tap again to clear':'Clear choice'}</button></div></div>`;
+  h+=picksBlock(t);
+  if(!a)return h+`<div class="card" style="text-align:center"><h2>No questionnaire yet</h2><p class="mute">${t.stage==='intake'&&t.id?'They have the link. You’ll get an email and a text the moment they send it.':'Send the questionnaire from the Client tab and their answers will show up here.'}</p>${t.stage!=='intake'||!t.id?`<button class="btn" data-a="tab" data-t="client">Go to Client</button>`:''}</div>`;
+  h+=`<div class="card"><div class="row"><h2 class="sp" style="margin:0">Questionnaire</h2><span class="small mute">${ago(r.qAt)}</span></div>
+  <div class="row" style="margin:10px 0 4px"><button class="btn sm" data-a="copyans">Copy all answers</button><button class="btn sm" data-a="fillans">Fill client details from answers</button></div>
+  ${QUESTIONS.map(s=>{const rows=s.q.filter(x=>fmtA(a[x.id]).trim());return rows.length?`<div class="qa-sec">${esc(s.title)}</div>${rows.map(x=>`<div class="qa"><div>${esc(x.label)}</div><div>${esc(fmtA(a[x.id]))}</div></div>`).join('')}`:''}).join('')}</div>`;
+  return h;
+}
+
+/* ----- destinations tab ----- */
+function tabDest(t){
+  const D=t.destinations;
+  return `<div class="card"><h2>Destination options</h2><p class="small mute" style="margin-top:-6px">Only for trips where they haven’t picked a place yet. Skip this step otherwise.</p>
+  <div class="g">${area('Your note at the top','destinations.intro',D.intro,'A few beautiful possibilities, each chosen with your family in mind…')}</div></div>
+  ${(D.items||[]).map((x,i)=>`<details class="bk" data-bk="${esc(x.id)}"${openBk.has(x.id)?' open':''}><summary><span class="ty">Option ${i+1}</span><span class="sp"><b>${esc(x.name||'Untitled')}</b></span></summary><div class="body g g2">
+    ${inp('Destination','destinations.items.'+i+'.name',x.name,'placeholder="St. Maarten"','full')}
+    ${photoIn('destinations.items.'+i+'.photo',x.photo)}
+    ${area('Description','destinations.items.'+i+'.text',x.text)}
+    ${inp('Why it fits (short phrases with •)','destinations.items.'+i+'.fits',x.fits,'placeholder="Short flight • Calm beaches • Great food"','full')}
+    <div class="full row"><button class="btn sm" data-a="libput" data-type="dest" data-p="destinations.items.${i}">Save to library</button><span class="sp"></span>${rmBtn('destinations.items.'+i)}</div></div></details>`).join('')}
+  <div class="row" style="margin-bottom:14px"><button class="btn sm" data-a="adddest">+ Destination</button><button class="btn sm" data-a="libget" data-type="dest">+ From your library</button></div>
+  ${sendCard('destinations','the destination options',(D.items||[]).length>=1)}`;
+}
+
+/* ----- proposal tab ----- */
+const OPT_FIELDS=[['dest','Destination'],['when','Dates or nights','9 nights · March 4–13'],['tagline','One-line description','Family suites steps from the Skyliner'],['rooms','Your accommodations'],['beach','Beach & location'],['dining','Dining'],['included','Included'],['tradeoff','Trade-off to know'],['total','Total estimated stay','$9,840'],['bestFor','Best for (comparison)','Space and value'],['atmosphere','Atmosphere (comparison)','Calm and tropical'],['link','Property link','https://']];
+function tabProposal(t){
+  const P=t.proposal, opts=P.options||[];
+  return `<div class="card"><h2>Cover & vision</h2><div class="g g2">
+    ${inp('Proposal title','proposal.title',P.title,'placeholder="St. Maarten Escape"')}
+    ${inp('Quote on the cover','proposal.quote',P.quote)}
+    ${area('The vision','proposal.vision',P.vision,'What this trip is really about for them…')}
+  </div>
+  <div class="small mute" style="margin:14px 0 6px">Your journey at a glance</div>
+  ${(P.glance||[]).map((g,i)=>`<div class="gl"><input data-b="proposal.glance.${i}.0" value="${esc(g[0])}" aria-label="Label"><input data-b="proposal.glance.${i}.1" value="${esc(g[1])}" aria-label="${esc(g[0])}"><button class="btn x" data-a="del" data-p="proposal.glance.${i}" aria-label="Remove row">✕</button></div>`).join('')}
+  <button class="btn sm" data-a="addglance">+ Row</button>
+  <div class="g" style="margin-top:12px">${area('Your note before the options','proposal.note',P.note,'All three stays work beautifully. I narrowed it down to…')}</div></div>
+  <h2 style="margin:20px 0 8px">The stays <span class="small mute" style="font:14px Jost">2–3 is the sweet spot</span></h2>
+  ${opts.map((o,i)=>`<details class="bk" data-bk="${esc(o.id)}"${openBk.has(o.id)?' open':''}><summary><span class="ty">Option ${i+1}${P.topPick===o.id?' ★':''}</span><span class="sp"><b>${esc(o.name||'Untitled')}</b><br><span class="small mute">${esc(o.total||'')}</span></span></summary><div class="body g g2">
+    ${inp('Property','proposal.options.'+i+'.name',o.name,'placeholder="W Punta Cana"','full')}
+    ${photoIn('proposal.options.'+i+'.photo',o.photo)}
+    ${OPT_FIELDS.map(([k,l,ph])=>inp(l,'proposal.options.'+i+'.'+k,o[k],ph?`placeholder="${esc(ph)}"`:'')).join('')}
+    ${area('Why I selected it','proposal.options.'+i+'.why',o.why)}
+    ${area('Booking notes (deposit, payment dates)','proposal.options.'+i+'.booking',o.booking,'',  'full',2)}
+    <div class="full row"><button class="btn sm" data-a="libput" data-type="property" data-p="proposal.options.${i}">Save to library</button><span class="sp"></span>${rmBtn('proposal.options.'+i)}</div></div></details>`).join('')}
+  <div class="row" style="margin-bottom:14px"><button class="btn sm" data-a="addopt">+ Stay</button><button class="btn sm" data-a="libget" data-type="property">+ From your library</button></div>
+  <div class="card"><h2>Recommendation & next steps</h2><div class="g g2">
+    <label>Your top pick<select data-b="proposal.topPick" data-r><option value="">None</option>${opts.map((o,i)=>`<option value="${esc(o.id)}"${P.topPick===o.id?' selected':''}>Option ${i+1}: ${esc(o.name||'Untitled')}</option>`).join('')}</select></label>
+    <label>Where you book it<select data-b="proposal.platform" data-r>${Object.entries(PLATFORMS).map(([k,v])=>`<option value="${k}"${k===P.platform?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+    ${area('My recommendation','proposal.recommendation',P.recommendation)}
+    ${area('What happens after they choose (leave blank for the default)','proposal.nextSteps',P.nextSteps,(PLATFORMS[P.platform]||PLATFORMS.other).next,'full',2)}
+    ${inp('Quote valid through','proposal.validUntil',P.validUntil,'placeholder="December 15"')}
+  </div><p class="small mute" style="margin:8px 0 0">Booking, signing and card authorization stay on your platforms. The page only collects their choice and emails them a copy.</p></div>
+  ${sendCard('proposal','the proposal',opts.length>=1)}`;
+}
+
+/* ----- experiences tab ----- */
+const vText=v=>(v||[]).map(x=>`${x.label} | ${x.price}`).join('\n');
+const vParse=s=>s.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)\s*[|:–-]?\s*\$?([\d,.]+)\s*$/);return m&&m[1]?{label:m[1].replace(/[|:–-]\s*$/,'').trim(),price:Number(m[2].replace(/,/g,''))||0}:{label:l.replace(/\|\s*$/,'').trim(),price:0}});
+function tabExp(t){
+  const E=t.experiences;
+  return `<div class="card"><h2>Experience menu</h2><p class="small mute" style="margin-top:-6px">Send after booking. They tap what they want and you get their picks with guests, days and notes.</p><div class="g g2">
+    ${inp('Title','experiences.title',E.title)}
+    <div class="row" style="align-self:end"><button class="btn sm" data-a="libget" data-type="menu">Load a saved menu</button><button class="btn sm" data-a="libput" data-type="menu" data-p="experiences">Save menu to library</button></div>
+    ${area('Intro','experiences.intro',E.intro,'',  'full',2)}</div></div>
+  ${(E.sections||[]).map((s,si)=>`<div class="card"><div class="g g2">${inp('Section','experiences.sections.'+si+'.title',s.title,'placeholder="Spa & Wellness"')}${inp('Subtitle','experiences.sections.'+si+'.subtitle',s.subtitle)}</div>
+    <div style="margin-top:10px">${(s.items||[]).map((it,ii)=>{const p=`experiences.sections.${si}.items.${ii}`;return `<details class="bk" data-bk="${esc(it.id)}"${openBk.has(it.id)?' open':''}><summary><span class="ty">${it.kind==='info'?'Info only':'Choice'}</span><span class="sp"><b>${esc(it.name||'Untitled')}</b><br><span class="small mute">${(it.variants||[]).length?it.variants.length+' options':Number(it.price)?money(it.price)+(it.unit==='person'?' pp':''):''}</span></span></summary><div class="body g g2">
+      ${inp('Name',p+'.name',it.name,'','full')}
+      <label>Type<select data-b="${p}.kind" data-r><option value="pick"${it.kind!=='info'?' selected':''}>They can choose it</option><option value="info"${it.kind==='info'?' selected':''}>Info only (no button)</option></select></label>
+      ${it.kind==='info'?'':`<label>Priced per<select data-b="${p}.unit"><option value="person"${it.unit==='person'?' selected':''}>Person</option><option value="group"${it.unit==='group'?' selected':''}>Group / booking</option></select></label>
+      <label>Price (if one price)<input type="number" min="0" data-n data-b="${p}.price" value="${esc(it.price||'')}" placeholder="0"></label>
+      <label>Choices with prices, one per line<textarea data-vx="${p}.variants" rows="3" placeholder="60-minute massage | 180&#10;90-minute massage | 240">${esc(vText(it.variants))}</textarea></label>
+      <label>Locations to choose from, one per line<textarea data-lx="${p}.locations" rows="3" placeholder="Spa suite&#10;Beach cabana">${esc((it.locations||[]).join('\n'))}</textarea></label>
+      ${inp('Warn if their answers mention (comma list)',p+'.tags',it.tags,'placeholder="shellfish, nuts"')}`}
+      ${area('Description',p+'.desc',it.desc,'','full',2)}
+      ${inp('Note (fine print)',p+'.note',it.note)}
+      ${inp('Menu or details link',p+'.link',it.link,'placeholder="https://"')}
+      ${photoIn(p+'.photo',it.photo)}
+      <div class="full row"><span class="sp"></span><button class="btn sm" data-a="del" data-p="${p}">Remove</button></div></div></details>`}).join('')}</div>
+    <div class="row"><button class="btn sm" data-a="addxi" data-s="${si}">+ Item</button><span class="sp"></span>${rmBtn('experiences.sections.'+si,'Remove section')}</div></div>`).join('')}
+  <div class="row" style="margin-bottom:14px"><button class="btn sm" data-a="addxs">+ Section</button></div>
+  ${sendCard('experiences','the experience menu',(E.sections||[]).some(s=>(s.items||[]).length))}`;
+}
+
+/* ----- trip details tab ----- */
+function tabTrip(t){
+  const N=num(t.days,1), tk=t.ticks||{}, packed=(t.packing||[]).filter(i=>tk[i.id]).length, lists=[...new Set((t.packing||[]).map(i=>i.list))];
+  return `${picksBlock(t)}
+  <div class="card"><h2>Your notes on their page</h2><div class="g">
+    ${area('Before the trip','message',t.message,'I’m so excited for you…')}
+    ${area('While they’re traveling (blank uses the default)','messageDuring',t.messageDuring,'Have the best time today! If anything comes up, big or small, I’m just a message away.')}
+    ${area('Welcome home (blank uses the default)','messageAfter',t.messageAfter,'Welcome home! Thank you for trusting me with this trip…')}
+  </div></div>
   <div class="card"><h2>Who’s traveling</h2><p class="small mute" style="margin-top:-6px">Add a group for each set of people. Set the days they’re there and the page shows who’s on the trip each day.</p>
   ${(t.travelers||[]).map((g,i)=>`<div class="trow"><label class="w2">Group<input data-b="travelers.${i}.label" value="${esc(g.label)}"></label><label class="w3">Names<input data-b="travelers.${i}.who" value="${esc(g.who)}" placeholder="Optional"></label><label>People<input type="number" min="0" data-n data-b="travelers.${i}.count" value="${num(g.count,0)}"></label><label>From<input type="number" min="1" max="${N}" data-n data-r data-b="travelers.${i}.from" value="${num(g.from,1)}"></label><label>To<input type="number" min="1" max="${N}" data-n data-r data-b="travelers.${i}.to" value="${num(g.to,N)}"></label><button class="btn x" data-a="del" data-p="travelers.${i}" aria-label="Remove group">✕</button></div>`).join('')}
   <button class="btn sm" data-a="addtrav">+ Add group</button></div>
 
   <div class="card"><h2>Travel details</h2><p class="small mute" style="margin-top:-6px">Flights, stays, cars, car services and reservations, with confirmation numbers and contacts.</p>
-  ${(t.bookings||[]).map((b,i)=>{const T=BTYPES[b.type]||BTYPES.other;return `<details class="bk" data-bk="${esc(b.id)}"${openBk.has(b.id)?' open':''}><summary><span class="ty">${T.one}</span><span class="sp"><b>${esc(b.title||'Untitled')}</b><br><span class="small mute">${num(b.from,0)?'Day '+b.from+(T.span&&num(b.to,0)?' → '+b.to:''):'Day not set'}${b.conf?' · '+esc(b.conf):''}</span></span></summary><div class="body g g2">
+  ${(t.bookings||[]).map((b,i)=>{const T=BTYPES[b.type]||BTYPES.other;return `<details class="bk" data-bk="${esc(b.id)}"${openBk.has(b.id)?' open':''}><summary><span class="ty">${T.one}</span><span class="sp"><b>${esc(b.title||'Untitled')}</b><br><span class="small mute">${num(b.from,0)?'Day '+b.from+(T.span&&num(b.to,0)?' to '+b.to:''):'Day not set'}${b.conf?' · '+esc(b.conf):''}</span></span></summary><div class="body g g2">
     <label>Type<select data-b="bookings.${i}.type" data-r>${Object.entries(BTYPES).map(([k,v])=>`<option value="${k}"${k===b.type?' selected':''}>${v.one}</option>`).join('')}</select></label>
     <label>${b.type==='flight'?'Route (layovers too: Newark → Atlanta → Orlando)':b.type==='stay'?'Hotel / resort / rental':'What'}<input data-b="bookings.${i}.title" value="${esc(b.title)}"></label>
     <label>Details line<input data-b="bookings.${i}.provider" value="${esc(b.provider)}" placeholder="${b.type==='flight'?'United 1234 · lands 10:05 am':b.type==='stay'?'Check-in 3 pm · check-out 11 am':'Company, room type, party size…'}"></label>
@@ -202,10 +397,10 @@ function drawEdit(){
     <label>Address<input data-b="bookings.${i}.addr" value="${esc(b.addr)}"></label>
     <label>Booking link<input type="url" data-b="bookings.${i}.link" value="${esc(b.link)}" placeholder="https://"></label>
     <label class="full">Notes for the client<textarea data-b="bookings.${i}.notes">${esc(b.notes)}</textarea></label>
-    <div class="full row"><span class="sp"></span><button class="btn sm" data-a="del" data-p="bookings.${i}">${armed==='bookings.'+i?'Tap again to remove':'Remove'}</button></div></div></details>`}).join('')}
+    <div class="full row"><span class="sp"></span>${rmBtn('bookings.'+i)}</div></div></details>`}).join('')}
   <div class="row">${Object.entries(BTYPES).map(([k,v])=>`<button class="btn sm" data-a="addbk" data-type="${k}">+ ${v.one}</button>`).join('')}</div></div>
 
-  <div class="card"><h2>Day by day</h2>${t.start?'':`<p class="small mute" style="margin-top:-6px">Set the first day to show dates.</p>`}
+  <div class="card"><h2>Day by day</h2>${t.start?'':`<p class="small mute" style="margin-top:-6px">Set the first day on the Client tab to show dates.</p>`}
   ${Array.from({length:N},(_,k)=>k+1).map(d=>{const dt=window.AW.dayDate(t,d);const items=(t.plan||{})[d]||[];return `<div class="day"><b>Day ${d}</b> <span class="mute small">${dt?fmt(dt,{weekday:'short',month:'short',day:'numeric'}):''}</span>
     <div style="margin-top:6px">${items.map((it,j)=>`<div class="it"><input type="time" data-b="plan.${d}.${j}.time" value="${esc(it.time)}" aria-label="Time"><input data-b="plan.${d}.${j}.text" value="${esc(it.text)}" aria-label="Plan"><button class="btn x" data-a="del" data-p="plan.${d}.${j}" aria-label="Remove">✕</button></div>`).join('')}</div>
     <button class="btn sm" data-a="addplan" data-d="${d}">+ Add to day ${d}</button></div>`}).join('')}</div>
@@ -215,71 +410,130 @@ function drawEdit(){
   ${lists.map(l=>`<div class="day"><div class="row"><b class="sp">${esc(l)}</b><button class="btn sm" data-a="dellist" data-l="${esc(l)}">${armed==='list:'+l?'Tap again to remove list':'Remove list'}</button></div><div style="margin-top:6px">${(t.packing||[]).map((it,j)=>it.list!==l?'':`<div class="pkl"><input data-b="packing.${j}.text" value="${esc(it.text)}" aria-label="Item"><button class="btn x" data-a="del" data-p="packing.${j}" aria-label="Remove">✕</button></div>`).join('')}</div><button class="btn sm" data-a="additem" data-l="${esc(l)}">+ Item</button></div>`).join('')}
   <div class="day row"><input id="newList" placeholder="New list (e.g. Kids, Grandma)" style="flex:1 1 200px" aria-label="New list name"><button class="btn sm" data-a="addlist">Add list</button>
   <select id="tpl" style="flex:1 1 200px" aria-label="Add a ready-made list"><option value="">Add a ready-made list…</option>${Object.entries(TEMPLATES).filter(([k,[n]])=>!lists.includes(n)).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select></div></div>
-
-  ${t.id?`<div class="card"><h2>Delete trip</h2><p class="small mute" style="margin-top:-6px">Removes the trip and its client page for good.</p><button class="btn" data-a="deltrip">${armed==='deltrip'?'Tap again to delete forever':'Delete this trip'}</button></div>`:''}`;
-  $('#main').innerHTML=h;
+  ${sendCard('trip','the final itinerary',true,'Switches their page to the full trip: countdown, itinerary, travel details, packing and weather.')}`;
 }
+
+/* ---------- helpers ---------- */
 function setSaveMsg(m){$('#saveMsg').textContent=m||(dirty?'Unsaved changes':DEMO?'Saved on this device':'All changes saved')}
 function setPath(o,p,v){const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++){x=x[k[i]]??(x[k[i]]={})}x[k[k.length-1]]=v}
 function getPath(o,p){return p.split('.').reduce((x,k)=>x==null?x:x[k],o)}
 function delPath(o,p){const k=p.split('.'),last=k.pop(),par=getPath(o,k.join('.'));if(Array.isArray(par))par.splice(+last,1);else if(par)delete par[last]}
 function keepOpen(){document.querySelectorAll('details.bk').forEach(d=>{if(d.open)openBk.add(d.dataset.bk);else openBk.delete(d.dataset.bk)})}
 function redraw(){keepOpen();const y=scrollY;drawEdit();scrollTo(0,y)}
+const changed=()=>{dirty=true;setSaveMsg()};
+function pickToBooking(k,p){const d=num((String(p.day||'').match(/Day (\d+)/)||[])[1],0);
+  return {id:uid(),fromPick:k,type:'ticket',title:p.name||'Experience',provider:[p.variant,p.location,p.guests?p.guests+' guests':''].filter(Boolean).join(' · '),conf:'',from:d,to:0,time:'',phone:'',addr:'',link:'',notes:[p.note].filter(Boolean).join('\n')}}
 
+/* ---------- library ---------- */
+const LIBT={dest:'destination',property:'property',menu:'experience menu'};
+async function libLoad(force){if(!libCache||force){libCache=await S.lib()}return libCache}
+async function libDlg(type,onInsert){
+  libCb=onInsert;busy(1);let L=[];try{L=await libLoad(true)}catch(e){busy(0);toast(e.message);return}busy(0);
+  const items=L.filter(x=>!type||x.type===type).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  $('#dlgBody').innerHTML=`<h2>${type?'Saved '+LIBT[type]+(type==='property'?' options':'s'):'Your library'}</h2>
+  ${items.length?`<div class="libl">${items.map(x=>`<div class="libi"><div><b>${esc(x.name)}</b><div class="small mute">${type?'':esc(LIBT[x.type]||x.type)+' · '}${x.updated?'saved '+fmt(new Date(x.updated),{month:'short',day:'numeric',year:'numeric'}):''}</div></div>${onInsert?`<button class="btn sm gold" data-a="libins" data-id="${esc(x.libId)}">Insert</button>`:''}<button class="btn sm x" data-a="libdel" data-id="${esc(x.libId)}" aria-label="Delete ${esc(x.name)}">${armed==='lib:'+x.libId?'Delete?':'✕'}</button></div>`).join('')}</div>`
+  :`<p class="mute">Nothing saved yet. Use “Save to library” on any ${type?LIBT[type]:'destination, property or experience menu'} and it will be here to reuse for the next client.</p>`}
+  <div class="row"><span class="sp"></span><button class="btn" data-a="close">Done</button></div>`;
+  if(!$('#dlg').open)$('#dlg').showModal();
+  $('#dlg').dataset.type=type||'';
+}
+function libSaveDlg(type,path){
+  const data=getPath(draft,path);const nm=type==='menu'?`${data.title||'Menu'} · ${draft.dest||draft.title||draft.client}`:(data.name||'Untitled');
+  $('#dlgBody').innerHTML=`<h2>Save to your library</h2><p class="small mute" style="margin:0">Reuse this ${LIBT[type]} for future clients. Prices and dates can be edited each time.</p>
+  <label>Name<input id="libName" value="${esc(nm)}"></label><div class="row"><span class="sp"></span><button class="btn" data-a="close">Cancel</button><button class="btn gold" data-a="libdo" data-type="${type}" data-p="${path}">Save</button></div>`;
+  $('#dlg').showModal();setTimeout(()=>$('#libName').select(),30);
+}
+
+/* ---------- events ---------- */
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){q=e.target.value;const pos=e.target.selectionStart;drawList();const n=$('#q');n.focus();n.setSelectionRange(pos,pos);return}
-  const p=e.target.dataset.b;if(!p||!draft)return;
+  if(!draft)return;
+  if(e.target.dataset.vx){setPath(draft,e.target.dataset.vx,vParse(e.target.value));return changed()}
+  if(e.target.dataset.lx){setPath(draft,e.target.dataset.lx,e.target.value.split('\n').map(s=>s.trim()).filter(Boolean));return changed()}
+  const p=e.target.dataset.b;if(!p)return;
   let v=e.target.value;if('n' in e.target.dataset)v=num(v,0);
-  setPath(draft,p,v);dirty=true;setSaveMsg();
+  setPath(draft,p,v);changed();
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='tpl'&&draft){const k=e.target.value;if(!k)return;const [n,items]=TEMPLATES[k];draft.packing.push(...items.map(text=>({id:uid(),list:n,text})));dirty=true;redraw();return}
+  if((e.target.dataset.vx||e.target.dataset.lx)&&draft)return redraw();
   const p=e.target.dataset.b;if(!p||!draft||!('r' in e.target.dataset))return;
-  if(p==='kind'&&!draft.id){draft.packing=packingFor(draft.kind)}
+  if(p==='kind'&&!(draft.packing||[]).length){draft.packing=packingFor(draft.kind)}
   if(p==='days'){const N=Math.max(1,Math.min(60,num(draft.days,1)));draft.days=N;draft.travelers.forEach(g=>{g.from=Math.min(Math.max(1,num(g.from,1)),N);g.to=Math.min(Math.max(g.from,num(g.to,N)),N)})}
   redraw();
 });
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.bk')){if(e.target.open)openBk.add(e.target.dataset.bk);else openBk.delete(e.target.dataset.bk)}},true);
 
+const CONFIRM_DEL=/^(bookings|proposal\.options|destinations\.items|experiences\.sections)\.\d+$/;
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
-  const wasArmed=armed;if(!['del','dellist','deltrip','back'].includes(a)||el.dataset.p===undefined&&a==='del')armed=null;
+  const wasArmed=armed;if(!['del','dellist','deltrip','back','reset','libdel'].includes(a))armed=null;
   switch(a){
     case 'logout':ls.del('aw-key');ss.del('aw-key');key='';loginView();break;
     case 'list':listView();break;
     case 'new':editView(null);break;
-    case 'edit':editView(el.dataset.id);break;
+    case 'edit':editView(el.dataset.id,el.dataset.t||'');break;
+    case 'tab':keepOpen();tab=el.dataset.t;armed=null;drawEdit();{const n=$('.etabs');n&&scrollY>n.offsetTop&&scrollTo(0,n.offsetTop-8)}break;
     case 'back':if(dirty&&wasArmed!=='back'){armed='back';el.textContent='Unsaved changes. Tap again to leave';return}armed=null;listView();break;
     case 'newpin':draft.pin=String(1000+Math.floor(Math.random()*9000));dirty=true;redraw();break;
     case 'addtrav':draft.travelers.push({id:uid(),label:'Group '+(draft.travelers.length+1),who:'',count:2,from:1,to:num(draft.days,1)});dirty=true;redraw();break;
-    case 'addbk':{const b={id:uid(),type:el.dataset.type,title:'',provider:'',conf:'',from:0,to:0,time:'',phone:'',addr:'',link:'',notes:''};draft.bookings.push(b);openBk.add(b.id);dirty=true;redraw();setTimeout(()=>{const d=document.querySelector(`details[data-bk="${b.id}"]`);d&&d.scrollIntoView({block:'center'});d&&d.querySelector('[data-b$=".title"]').focus()},30);break}
+    case 'addbk':{const b={id:uid(),type:el.dataset.type,title:'',provider:'',conf:'',from:0,to:0,time:'',phone:'',addr:'',link:'',notes:''};draft.bookings.push(b);openNew(b.id);break}
+    case 'adddest':{const x={id:uid(),name:'',photo:'',text:'',fits:''};draft.destinations.items.push(x);openNew(x.id);break}
+    case 'addopt':{const o={id:uid(),name:''};draft.proposal.options.push(o);openNew(o.id);break}
+    case 'addglance':draft.proposal.glance.push(['','']);dirty=true;redraw();break;
+    case 'addxs':draft.experiences.sections.push({id:uid(),title:'',subtitle:'',items:[]});dirty=true;redraw();{const ins=document.querySelectorAll('[data-b$=".title"][data-b^="experiences.sections."]');ins.length&&ins[ins.length-1].focus()}break;
+    case 'addxi':{const it={id:uid(),kind:'pick',name:'',desc:'',price:0,unit:'person',variants:[],locations:[],note:'',tags:'',link:'',photo:''};draft.experiences.sections[+el.dataset.s].items.push(it);openNew(it.id);break}
     case 'addplan':{const d=el.dataset.d;(draft.plan[d]=draft.plan[d]||[]).push({id:uid(),time:'',text:''});dirty=true;redraw();const ins=document.querySelectorAll(`[data-b^="plan.${d}."][data-b$=".text"]`);ins.length&&ins[ins.length-1].focus();break}
-    case 'additem':{draft.packing.push({id:uid(),list:el.dataset.l,text:''});dirty=true;redraw();const ins=[...document.querySelectorAll('[data-b^="packing."]')];const last=ins.find(i=>i.dataset.b==='packing.'+(draft.packing.length-1)+'.text');last&&last.focus();break}
+    case 'additem':{draft.packing.push({id:uid(),list:el.dataset.l,text:''});dirty=true;redraw();const last=document.querySelector(`[data-b="packing.${draft.packing.length-1}.text"]`);last&&last.focus();break}
     case 'addlist':{const n=($('#newList').value||'').trim();if(!n)return;draft.packing.push({id:uid(),list:n,text:''});dirty=true;redraw();break}
     case 'dellist':{const l=el.dataset.l;if(wasArmed!=='list:'+l){armed='list:'+l;redraw();return}armed=null;draft.packing=draft.packing.filter(i=>i.list!==l);dirty=true;redraw();break}
-    case 'del':{const p=el.dataset.p;if(p.startsWith('bookings.')&&wasArmed!==p){armed=p;redraw();return}armed=null;delPath(draft,p);dirty=true;redraw();break}
-    case 'deltrip':if(wasArmed!=='deltrip'){armed='deltrip';redraw();return}armed=null;busy(1);try{await S.del(draft.id);toast('Trip deleted')}catch(err){toast(err.message)}busy(0);listView();break;
+    case 'del':{const p=el.dataset.p;if(CONFIRM_DEL.test(p)&&wasArmed!==p){armed=p;redraw();return}armed=null;delPath(draft,p);dirty=true;redraw();break}
+    case 'deltrip':if(wasArmed!=='deltrip'){armed='deltrip';redraw();return}armed=null;busy(1);try{await S.del(draft.id);toast('Client deleted')}catch(err){toast(err.message)}busy(0);dirty=false;listView();break;
     case 'save':await save();break;
-    case 'preview':{if(dirty){const ok=await save();if(!ok)return}window.open(linkFor(draft),'_blank');break}
+    case 'preview':{if(dirty||!draft.id){const ok=await save();if(!ok)return}window.open(linkFor(draft),'_blank');break}
+    case 'send':{const stg=el.dataset.s;const prev=draft.stage;draft.stage=stg;dirty=true;const ok=await save();if(!ok){draft.stage=prev;return}shareDlg(draft);break}
     case 'share':{let t=draft&&draft.id===el.dataset.id?draft:trips.find(x=>x.id===el.dataset.id);if(!t)return;if(draft&&dirty){const ok=await save();if(!ok)return;t=draft}shareDlg(t);break}
     case 'copy':{const txt=$('#shareTxt').value;try{await navigator.clipboard.writeText(txt);el.textContent='Copied'}catch(err){$('#shareTxt').select();el.textContent='Press copy'}break}
     case 'close':$('#dlg').close();break;
     case 'copyrev':{const r=draft.review;const txt=`“${r.text}” — ${r.name||draft.client}`;try{await navigator.clipboard.writeText(txt);el.textContent='Copied'}catch(err){el.textContent='Copy not allowed here'}break}
+    case 'copyans':try{await navigator.clipboard.writeText(answersText(draft));el.textContent='Copied'}catch(err){el.textContent='Copy not allowed here'}break;
+    case 'fillans':{const a=draft.resp.q||{};let n=0;const set=(k,v)=>{if(v&&!(draft[k]||'').toString().trim()){draft[k]=v;n++}};
+      set('client',a.name);set('email',a.email);set('phone',a.phone);set('contact',a.contact);if(a.dest&&!/not sure|undecided|open/i.test(a.dest))set('dest',a.dest);
+      const gl=draft.proposal.glance,gs=(lab,v)=>{const row=gl.find(g=>g[0]===lab);if(row&&!row[1]&&v){row[1]=v;n++}};
+      gs('Destination',a.dest);gs('Travel window',[a.dates,a.nights&&a.nights+' nights'].filter(Boolean).join(' · '));gs('Travel party',[a.adults&&a.adults+' adults',a.kids].filter(Boolean).join(', '));gs('Accommodations',fmtA(a.rooms));gs('Priorities',fmtA(a.matters));gs('Investment guide',a.budget);
+      dirty=true;redraw();toast(n?`Filled ${n} blank field${n>1?'s':''}`:'Nothing blank to fill');break}
+    case 'reset':{const f=el.dataset.f;if(wasArmed!=='reset:'+f){armed='reset:'+f;redraw();return}armed=null;busy(1);try{draft.resp=await S.reset(draft.id,f)||{};toast('Cleared. They can choose again.')}catch(err){toast(err.message)}busy(0);redraw();break}
+    case 'usestay':{const o=(draft.proposal.options||[]).find(x=>x.id===draft.resp.option.id);if(!o)return;const b={id:uid(),type:'stay',title:o.name,provider:o.rooms||'',conf:'',from:1,to:num(draft.days,1)+1,time:'',phone:'',addr:'',link:o.link||'',notes:o.included||''};draft.bookings.push(b);if(!draft.title)draft.title=o.name;openBk.add(b.id);tab='trip';dirty=true;drawEdit();toast('Added to trip details. Add the confirmation number.');break}
+    case 'pick2bk':{const k=el.dataset.k,p=draft.resp.picks.items[k];draft.bookings.push(pickToBooking(k,p));dirty=true;redraw();toast('Added to trip details');break}
+    case 'allpicks':{const P=draft.resp.picks.items,have=new Set(draft.bookings.map(b=>b.fromPick));let n=0;Object.keys(P).forEach(k=>{if(!have.has(k)){draft.bookings.push(pickToBooking(k,P[k]));n++}});dirty=true;redraw();toast(`Added ${n} to trip details`);break}
+    case 'libview':libDlg('',null);break;
+    case 'libput':libSaveDlg(el.dataset.type,el.dataset.p);break;
+    case 'libdo':{const type=el.dataset.type,data=JSON.parse(JSON.stringify(getPath(draft,el.dataset.p)));const name=($('#libName').value||'').trim()||'Untitled';el.disabled=true;
+      try{const L=await libLoad();const same=L.find(x=>x.type===type&&x.name===name);await S.libSave({libId:same&&same.libId,type,name,data});libCache=null;$('#dlg').close();toast(same?'Library updated':'Saved to your library')}catch(err){el.disabled=false;toast(err.message)}break}
+    case 'libget':{const type=el.dataset.type;libDlg(type,x=>{const d=fresh(x.data);
+      if(type==='dest'){draft.destinations.items.push(d);openBk.add(d.id)}
+      else if(type==='property'){draft.proposal.options.push(d);openBk.add(d.id)}
+      else if(type==='menu'){const E=draft.experiences;if(!(E.sections||[]).length){E.title=d.title||E.title;E.intro=d.intro||E.intro}E.sections=(E.sections||[]).concat(d.sections||[])}
+      dirty=true;redraw();toast('Added. Check prices and dates for this client.')});break}
+    case 'libins':{const x=(libCache||[]).find(i=>i.libId===el.dataset.id);$('#dlg').close();if(x&&libCb)libCb(x);break}
+    case 'libdel':{const id=el.dataset.id;if(wasArmed!=='lib:'+id){armed='lib:'+id;libDlg($('#dlg').dataset.type,libCb);return}armed=null;try{await S.libDel(id);libCache=null;toast('Removed from library')}catch(err){toast(err.message)}libDlg($('#dlg').dataset.type,libCb);break}
   }
 });
+function openNew(id){openBk.add(id);dirty=true;redraw();setTimeout(()=>{const d=document.querySelector(`details[data-bk="${id}"]`);if(d){d.scrollIntoView({block:'center'});const f=d.querySelector('input:not([type=hidden])');f&&f.focus()}},30)}
 async function save(){
   if(!draft)return false;
-  if(!(draft.client||'').trim()){toast('Add the client name first');return false}
+  if(!(draft.client||'').trim()){toast('Add the client name first');if(tab!=='client'){tab='client';drawEdit()}return false}
   draft.plan=Object.fromEntries(Object.entries(draft.plan||{}).filter(([d])=>num(d,0)<=num(draft.days,1)).map(([d,a])=>[d,a.filter(i=>(i.text||'').trim())]));
   draft.packing=(draft.packing||[]).filter(i=>(i.text||'').trim());
+  draft.status=draft.stage==='trip'?'Booked':'Planning';
   setSaveMsg('Saving…');busy(1);
-  try{const tk=draft.ticks;const saved=await S.save(draft);draft.id=saved.id;draft.pin=saved.pin;draft.ticks=tk;dirty=false;busy(0);toast('Saved');redraw();
-    const i=trips.findIndex(t=>t.id===draft.id);const row={id:draft.id,pin:draft.pin,client:draft.client,title:draft.title,dest:draft.dest,start:draft.start,days:draft.days,status:draft.status};if(i<0)trips.push(row);else trips[i]=row;return true}
+  try{const keep={ticks:draft.ticks,review:draft.review,resp:draft.resp};const saved=await S.save(draft);draft.id=saved.id;draft.pin=saved.pin;Object.assign(draft,keep);dirty=false;busy(0);toast('Saved');redraw();
+    const r=draft.resp||{};const row={id:draft.id,pin:draft.pin,client:draft.client,title:draft.title,dest:draft.dest,start:draft.start,days:draft.days,status:draft.status,stage:draft.stage,has:{q:!!r.q,dest:!!r.dest,option:!!r.option,picks:!!r.picks}};const i=trips.findIndex(t=>t.id===draft.id);if(i<0)trips.push(row);else trips[i]=row;return true}
   catch(err){busy(0);setSaveMsg('Not saved');toast(err.message);return false}
 }
 function shareDlg(t){
-  $('#dlgBody').innerHTML=`<h2>Send to ${esc(t.client||'client')}</h2><p class="small mute" style="margin:0">Paste this into a text, WhatsApp or email.</p>
-  <textarea id="shareTxt" rows="9" readonly>${esc(shareText(t))}</textarea>
+  $('#dlgBody').innerHTML=`<h2>Send to ${esc(t.client||'client')}</h2><p class="small mute" style="margin:0">Their page now shows: <b>${esc(STAGE_NAME[t.stage||'trip'])}</b>. Paste this into a text, WhatsApp or email.</p>
+  <textarea id="shareTxt" rows="10" readonly>${esc(shareText(t))}</textarea>
   <div class="row"><a class="btn sm" href="${esc(linkFor(t))}" target="_blank" rel="noopener">Open their page</a><span class="sp"></span><button class="btn" data-a="close">Done</button><button class="btn gold" data-a="copy">Copy message</button></div>`;
   $('#dlg').showModal();
 }
