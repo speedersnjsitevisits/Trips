@@ -97,6 +97,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:va
 .thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
 .libl{display:grid;gap:6px;max-height:55vh;overflow:auto}.libi{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--field)}.libi>div{flex:1}
 dialog label{display:grid;gap:4px}
+.sendvia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sendvia .btn{padding:0 8px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 <script src="config.js"></script>
@@ -114,7 +115,7 @@ const A=C.advisor||{}, FIRST=(A.name||'').split(' ')[0];
 const DEMO=!C.API_URL;
 const $=s=>document.querySelector(s);
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
-let key=ss.get('aw-key')||ls.get('aw-key')||'', trips=[], draft=null, dirty=false, openBk=new Set(), armed=null, viewMode='list', q='', tab='client', libCache=null, libCb=null;
+let shareT=null, key=ss.get('aw-key')||ls.get('aw-key')||'', trips=[], draft=null, dirty=false, openBk=new Set(), armed=null, viewMode='list', q='', tab='client', libCache=null, libCb=null;
 const wantTrip=(location.hash.match(/^#trip-([\w-]+)/)||[])[1]||'';
 const GLANCE=['Destination','Travel window','Travel party','Accommodations','Priorities','Investment guide'];
 const STAGE_NAME=Object.fromEntries(STAGES.map(s=>[s.k,s.label]));
@@ -492,7 +493,11 @@ document.addEventListener('click',async e=>{
     case 'save':await save();break;
     case 'preview':{if(dirty||!draft.id){const ok=await save();if(!ok)return}window.open(linkFor(draft),'_blank');break}
     case 'send':{const stg=el.dataset.s;const prev=draft.stage;draft.stage=stg;dirty=true;const ok=await save();if(!ok){draft.stage=prev;return}shareDlg(draft);break}
-    case 'share':{let t=draft&&draft.id===el.dataset.id?draft:trips.find(x=>x.id===el.dataset.id);if(!t)return;if(draft&&dirty){const ok=await save();if(!ok)return;t=draft}shareDlg(t);break}
+    case 'share':{let t=draft&&draft.id===el.dataset.id?draft:null;if(!t){busy(1);try{t=await S.get(el.dataset.id)}catch(err){busy(0);toast(err.message);return}busy(0)}if(draft&&dirty){const ok=await save();if(!ok)return;t=draft}shareDlg(t);break}
+    case 'mailnow':{const t=shareT;if(!t)return;el.disabled=true;el.textContent='Sending…';
+      if(DEMO){el.textContent='Preview mode: nothing sent';return}
+      try{const r=await api({action:'sendlink',key,id:t.id,subject:SUBJ[t.stage||'trip']+' · '+(A.business||''),text:shareText(t),replyTo:A.email||''});el.textContent='Sent to '+r.to+' ✓';toast('Email sent')}
+      catch(err){el.disabled=false;el.textContent='Try again';toast(/unknown|action/i.test(err.message)?'Update Code.gs and deploy a new version first':err.message)}break}
     case 'copy':{const txt=$('#shareTxt').value;try{await navigator.clipboard.writeText(txt);el.textContent='Copied'}catch(err){$('#shareTxt').select();el.textContent='Press copy'}break}
     case 'close':$('#dlg').close();break;
     case 'copyrev':{const r=draft.review;const txt=`“${r.text}” — ${r.name||draft.client}`;try{await navigator.clipboard.writeText(txt);el.textContent='Copied'}catch(err){el.textContent='Copy not allowed here'}break}
@@ -531,10 +536,24 @@ async function save(){
     const r=draft.resp||{};const row={id:draft.id,pin:draft.pin,client:draft.client,title:draft.title,dest:draft.dest,start:draft.start,days:draft.days,status:draft.status,stage:draft.stage,has:{q:!!r.q,dest:!!r.dest,option:!!r.option,picks:!!r.picks}};const i=trips.findIndex(t=>t.id===draft.id);if(i<0)trips.push(row);else trips[i]=row;return true}
   catch(err){busy(0);setSaveMsg('Not saved');toast(err.message);return false}
 }
+const SUBJ={intake:'Let’s start planning your trip',destinations:'A few destination ideas for you',proposal:'Your travel proposal is ready',experiences:'Your experience menu',trip:'Your trip page is ready'};
+function sendLinks(t){
+  const txt=shareText(t), d=String(t.phone||'').replace(/\D/g,''), ph=d.length===10?'1'+d:d;
+  const I=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px;flex:none">${p}</svg>`;
+  return [
+    ['WhatsApp',`https://wa.me/${ph}?text=${encodeURIComponent(txt)}`,I('<path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1z"/>')],
+    ['Text',`sms:${ph?'+'+ph:''}?&body=${encodeURIComponent(txt)}`,I('<path d="M4 5h16v11H9l-5 4z"/>')],
+    ['Email',`mailto:${encodeURIComponent(t.email||'')}?subject=${encodeURIComponent(SUBJ[t.stage||'trip']+' · '+(A.business||''))}&body=${encodeURIComponent(txt)}`,I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')]
+  ];
+}
 function shareDlg(t){
-  $('#dlgBody').innerHTML=`<h2>Send to ${esc(t.client||'client')}</h2><p class="small mute" style="margin:0">Their page now shows: <b>${esc(STAGE_NAME[t.stage||'trip'])}</b>. Paste this into a text, WhatsApp or email.</p>
+  shareT=t;
+  $('#dlgBody').innerHTML=`<h2>Send to ${esc(t.client||'client')}</h2><p class="small mute" style="margin:0">Their page now shows: <b>${esc(STAGE_NAME[t.stage||'trip'])}</b>. Tap one to send it from your own phone or email. You just hit send.</p>
   <textarea id="shareTxt" rows="10" readonly>${esc(shareText(t))}</textarea>
-  <div class="row"><a class="btn sm" href="${esc(linkFor(t))}" target="_blank" rel="noopener">Open their page</a><span class="sp"></span><button class="btn" data-a="close">Done</button><button class="btn gold" data-a="copy">Copy message</button></div>`;
+  ${t.email?`<button class="btn gold" data-a="mailnow" style="width:100%;white-space:normal;padding:8px 14px;overflow-wrap:anywhere">Email it to ${esc(t.email)} now</button><div class="small mute" style="text-align:center;margin-top:-4px">or send it yourself</div>`:''}
+  <div class="sendvia">${sendLinks(t).map(([n,h,ic])=>`<a class="btn${t.email?'':' gold'}" href="${esc(h)}" target="_blank" rel="noopener">${ic}${n}</a>`).join('')}</div>
+  ${!t.phone&&!t.email?`<p class="small mute" style="margin:0">Add their phone and email on the Client tab and these buttons go straight to them.</p>`:''}
+  <div class="row"><a class="btn sm" href="${esc(linkFor(t))}" target="_blank" rel="noopener">Open their page</a><button class="btn sm" data-a="copy">Copy</button><span class="sp"></span><button class="btn sm" data-a="close">Done</button></div>`;
   $('#dlg').showModal();
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
