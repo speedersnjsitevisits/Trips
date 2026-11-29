@@ -497,7 +497,7 @@ document.addEventListener('click',async e=>{
     case 'mailnow':{const t=shareT;if(!t)return;el.disabled=true;el.textContent='Sending…';
       if(DEMO){el.textContent='Preview mode: nothing sent';return}
       try{const r=await api({action:'sendlink',key,id:t.id,subject:SUBJ[t.stage||'trip']+' · '+(A.business||''),text:shareText(t),replyTo:A.email||''});el.textContent='Sent to '+r.to+' ✓';toast('Email sent')}
-      catch(err){el.disabled=false;el.textContent='Try again';toast(/unknown|action/i.test(err.message)?'Update Code.gs and deploy a new version first':err.message)}break}
+      catch(err){el.disabled=false;el.textContent='Try again';const m=String(err.message||err);$('#mailErr')&&$('#mailErr').remove();el.insertAdjacentHTML('afterend',`<div id="mailErr" class="small" style="color:#b3402a;text-align:center">Google said: ${esc(m)}${/^Unknown action$/.test(m)?' (the live script is still the old version)':''}</div>`)}break}
     case 'copy':{const txt=$('#shareTxt').value;try{await navigator.clipboard.writeText(txt);el.textContent='Copied'}catch(err){$('#shareTxt').select();el.textContent='Press copy'}break}
     case 'close':$('#dlg').close();break;
     case 'copyrev':{const r=draft.review;const txt=`“${r.text}” — ${r.name||draft.client}`;try{await navigator.clipboard.writeText(txt);el.textContent='Copied'}catch(err){el.textContent='Copy not allowed here'}break}
